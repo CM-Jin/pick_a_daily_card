@@ -698,19 +698,15 @@ function drawCards(site) {
   }
 
   /* 🟣 이미지 랜덤형 */
-  const picked = [];
-  while (picked.length < site.count) {
-    const num = Math.floor(Math.random() * site.total);
-    const ext = site.exts[Math.floor(Math.random() * site.exts.length)];
-    const f = String(num).padStart(2, "0") + "." + ext;
-    if (!picked.includes(f)) picked.push(f);
-  }
+const picked = [];
+while (picked.length < site.count) {
+  const start = site.startFrom ?? 0;
+  const num = start + Math.floor(Math.random() * site.total);
 
-  return picked.map(f => `
-    <div class="card-toggle" style="width:100px;">
-      <img src="${site.folder}/${f}" style="width:100%;">
-    </div>
-  `).join("");
+  const ext = site.exts[Math.floor(Math.random() * site.exts.length)];
+  const f = String(num).padStart(2, "0") + "." + ext;
+
+  if (!picked.includes(f)) picked.push(f);
 }
 
 /* 카드 클릭 → 뜻 토글 */
