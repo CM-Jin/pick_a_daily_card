@@ -697,17 +697,26 @@ function drawCards(site) {
     }).join("");
   }
 
-  /* 🟣 이미지 랜덤형 */
+/* 🟣 이미지 랜덤형 */
 const picked = [];
-while (picked.length < site.count) {
-  const start = site.startFrom ?? 0;
-  const num = start + Math.floor(Math.random() * site.total);
+const start = site.startFrom ?? 0;
 
+while (picked.length < site.count) {
+  const num = start + Math.floor(Math.random() * site.total);
   const ext = site.exts[Math.floor(Math.random() * site.exts.length)];
   const f = String(num).padStart(2, "0") + "." + ext;
 
-  if (!picked.includes(f)) picked.push(f);
+  if (!picked.includes(f)) {
+    picked.push(f);
+  }
 }
+
+return picked.map(f => `
+  <div class="card-toggle" style="width:100px;">
+    <img src="${site.folder}/${f}" style="width:100%;">
+  </div>
+`).join("");
+
 
 /* 카드 클릭 → 뜻 토글 */
 document.addEventListener("click", e => {
