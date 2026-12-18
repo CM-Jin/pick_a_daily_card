@@ -679,13 +679,35 @@ function drawCards(site) {
         `;
       }
 
-      // Rune (배열형)
-      if (Array.isArray(card)) {
+      // Rune: 추출 시 정역을 결정하고 해당 의미만 표시
+      if (site.mode === "rune" && Array.isArray(card)) {
+        const reversed = Math.random() < 0.5;
+        const [symbol, ...nameParts] = card[0].split(" ");
+        const name = nameParts.join(" ");
+        const meaning = card[reversed ? 2 : 1] || "";
         return `
           <div class="card-toggle" style="width:120px; text-align:center;">
-            <div class="card-face"><b>${card[0]}</b></div>
+            <div class="card-face">
+              <div style="font-size:2rem; line-height:1.25; transform:rotate(${reversed ? 180 : 0}deg);">${symbol}</div>
+              <div><b>${name}</b></div>
+              <small>${reversed ? "역방향" : "정방향"}</small>
+            </div>
             <div class="card-meaning" style="display:none;">
-              <small>${card[1] || ""}<br>${card[2] || ""}</small>
+              <small>${meaning}</small>
+            </div>
+          </div>
+        `;
+      }
+
+      // 오방점: 원래 색상과 글자색 적용, 긍정·부정 중 하나만 고정
+      if (site.mode === "obang") {
+        const positive = Math.random() < 0.5;
+        const keywords = card.keywords[positive ? "positive" : "negative"];
+        return `
+          <div class="card-toggle" style="width:120px; text-align:center; background-color:${card.code}; color:${card.text};">
+            <div class="card-face"><b>${card.name}</b></div>
+            <div class="card-meaning" style="display:none; color:inherit;">
+              <small><b>${positive ? "긍정" : "부정"}</b><br>${keywords.join(", ")}</small>
             </div>
           </div>
         `;
@@ -715,11 +737,17 @@ function drawCards(site) {
     if (!picked.includes(f)) picked.push(f);
   }
 
-  return picked.map(f => `
-    <div class="card-toggle" style="width:100px;">
-      <img src="${site.folder}/${f}" style="width:100%;">
-    </div>
-  `).join("");
+  return picked.map(f => {
+    const reversible = site.mode === "reversible";
+    const reversed = reversible && Math.random() < 0.5;
+    const direction = reversed ? "역방향" : "정방향";
+    return `
+      <div class="card-toggle" style="width:100px;">
+        <img src="${site.folder}/${f}" style="width:100%;${reversed ? " transform:rotate(180deg);" : ""}"${reversible ? ` alt="${site.name} ${direction}"` : ""}>
+        ${reversible ? `<small>${direction}</small>` : ""}
+      </div>
+    `;
+  }).join("");
 }
 
 /* 카드 클릭 → 뜻 토글 */
@@ -752,9 +780,9 @@ window.addEventListener("DOMContentLoaded", () => {
 
       <select class="deck-count" data-id="${site.id}"
         style="display:none; font-size:0.85rem;">
-        ${[1,2,3,4,6,9]
+        ${(site.mode === "obang" ? [1,2,3,4,5] : [1,2,3,4,6,9])
           .filter(n => !site.total || n <= site.total)
-          .map(n => `<option value="${n}">${n}장</option>`)
+          .map(n => `<option value="${n}"${site.mode === "obang" && n === site.count ? " selected" : ""}>${n}장</option>`)
           .join("")}
       </select>
     `;
