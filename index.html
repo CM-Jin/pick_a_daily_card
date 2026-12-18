@@ -141,11 +141,20 @@ footer {
   color: #666;
 }
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#245d43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="데일리 카드">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
 </head>
 
 <body>
 
 <h1>데일리라도 뽑아봅시다 ⭐</h1>
+<button id="pwa-install" type="button" hidden style="background:#245d43;margin:0 auto 6px">앱 설치</button>
 
 <div style="margin:12px;">
   <input
@@ -805,5 +814,31 @@ document.getElementById("drawBtn").addEventListener("click", () => {
     무단 복제, 배포, 코드 변형 및 상업적 이용을 금합니다.<br>
     <small style="color:#888;">✨️ 제작 : 연유🌱</small>
   </footer>
+
+<script>
+(() => {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(error => console.warn('PWA registration:', error));
+    });
+  }
+  const install = document.getElementById('pwa-install');
+  let promptEvent = null;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    promptEvent = event;
+    install.hidden = false;
+  });
+  install.addEventListener('click', async () => {
+    if (!promptEvent) return;
+    install.hidden = true;
+    const event = promptEvent;
+    promptEvent = null;
+    try { await event.prompt(); await event.userChoice; }
+    catch (error) { console.warn('App installation:', error); }
+  });
+  window.addEventListener('appinstalled', () => { promptEvent = null; install.hidden = true; });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "데일리라도 뽑아봅시다 ⭐",
+  "short_name": "데일리 카드",
+  "description": "Studio Y.Green 카드 뽑기",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#245d43",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
