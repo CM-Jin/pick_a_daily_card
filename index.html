@@ -767,6 +767,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const optionsDiv = document.getElementById("options");
 
   sites.forEach(site => {
+    const defaultCount = site.mode === "astro" || site.mode === "hangul" ? 1 : site.id === "blt" ? 6 : 3;
     const wrap = document.createElement("div");
     wrap.style.display = "flex";
     wrap.style.alignItems = "center";
@@ -782,7 +783,7 @@ window.addEventListener("DOMContentLoaded", () => {
         style="display:none; font-size:0.85rem;">
         ${(site.mode === "obang" ? [1,2,3,4,5] : [1,2,3,4,6,9])
           .filter(n => !site.total || n <= site.total)
-          .map(n => `<option value="${n}"${site.mode === "obang" && n === site.count ? " selected" : ""}>${n}장</option>`)
+          .map(n => `<option value="${n}"${n === defaultCount ? " selected" : ""}>${n}장</option>`)
           .join("")}
       </select>
     `;
