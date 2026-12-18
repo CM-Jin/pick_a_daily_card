@@ -53,12 +53,15 @@ h2 {
   grid-column: 2;
 }
 
-/* 2장 – 첫 카드는 2열, 두 번째는 3열 */
-.cards > .card-toggle:nth-child(1):nth-last-child(2) {
-  grid-column: 2;
+/* 2장 – 카드 두 장을 한 묶음으로 화면 중앙에 배치 */
+.cards.cards-two {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
 }
-.cards > .card-toggle:nth-child(2):nth-last-child(1) {
-  grid-column: 3;
+.cards.cards-two > .card-toggle {
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 .card {
@@ -832,6 +835,10 @@ document.getElementById("drawBtn").addEventListener("click", () => {
         ${drawCards(site)}
       </div>
     `;
+    const cardGrid = block.querySelector(".cards");
+    if (cardGrid && cardGrid.children.length === 2) {
+      cardGrid.classList.add("cards-two");
+    }
     results.appendChild(block);
   });
 });
