@@ -1,4 +1,4 @@
-const CACHE = 'syg-daily-card-v3';
+const CACHE = 'syg-daily-card-v4';
 const ROOT = new URL('./', self.registration.scope).href;
 const SHELL = ['','index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(path => new URL(path, ROOT).href);
 self.addEventListener('install', event => {

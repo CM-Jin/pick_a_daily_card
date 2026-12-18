@@ -767,7 +767,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const optionsDiv = document.getElementById("options");
 
   sites.forEach(site => {
-    const defaultCount = site.mode === "astro" || site.mode === "hangul" ? 1 : site.id === "blt" ? 6 : 3;
+    const defaultCount = site.mode === "astro" || site.mode === "hangul" ? 1 : site.id === "blt" ? 6 : site.mode === "iching" || site.mode === "obang" ? 2 : 3;
     const wrap = document.createElement("div");
     wrap.style.display = "flex";
     wrap.style.alignItems = "center";
